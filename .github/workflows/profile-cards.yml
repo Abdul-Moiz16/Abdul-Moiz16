@@ -1,0 +1,54 @@
+name: Profile cards
+
+on:
+  schedule:
+    # Half an hour after the koi, so their pushes don't collide.
+    - cron: "50 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile/**"
+      - "!profile/cards/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/profile-cards.yml"
+
+permissions:
+  contents: write
+
+concurrency: profile-cards
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Fetch public GitHub data
+        run: node profile/fetch.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Draw the cards
+        run: node profile/render.mjs
+      - name: Commit the cards if they changed
+        shell: bash
+        run: |
+          git add README.md profile/cards
+          if git diff --cached --quiet; then
+            echo "The cards are unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "profile: redraw the cards"
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet && git push --quiet && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1

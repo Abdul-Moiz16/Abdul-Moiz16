@@ -1,0 +1,99 @@
+{
+  "username": "Abdul-Moiz16",
+  "header": {
+    "name": "ABDUL",
+    "fullName": "Abdul Moiz Akbar",
+    "role": "Developer building security, blockchain and AI tools",
+    "location": "Maastricht, Netherlands"
+  },
+  "photo": {
+    "file": "avatar.jpg",
+    "crop": { "left": 158, "top": 5, "size": 180 },
+    "mask": { "cx": 0.5, "cy": 0.49, "rx": 0.33, "ry": 0.47 },
+    "gamma": 0.6
+  },
+  "koi": {
+    "src": "koi/koi.gif",
+    "width": 256,
+    "link": "https://github.com/yalongwastaken/git-koi"
+  },
+  "about": [
+    { "message": "build: a GitHub profile that draws itself in squares", "date": "Dec 2026" },
+    { "message": "feat: Forex Factory news as a live iCal feed", "date": "Nov 2026" },
+    { "message": "feat: on-chain consent and audit log for financial data", "date": "Sep 2026" },
+    { "message": "init: first commit on GitHub", "date": "Oct 2024" }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "Java", "icon": "openjdk" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "Solidity", "icon": "solidity" },
+    { "name": "C#", "icon": "csharp" },
+    { "name": "Bash", "icon": "gnubash" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Jupyter", "icon": "jupyter" },
+    { "name": "Unity", "icon": "unity" },
+    { "name": "Ethereum", "icon": "ethereum" },
+    { "name": "Cloudflare", "icon": "cloudflareworkers" },
+    { "name": "Actions", "icon": "githubactions" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Arch Linux", "icon": "archlinux" },
+    { "name": "HTML", "icon": "html5" }
+  ],
+  "projects": [
+    {
+      "name": "steganography",
+      "link": "https://github.com/Abdul-Moiz16/steganography",
+      "description": "Embedding and detection pipeline comparing real photos with diffusion-generated images, with a web explorer for the results.",
+      "language": "Python",
+      "tags": ["security", "diffusion"]
+    },
+    {
+      "name": "defi-platform",
+      "link": "https://github.com/Abdul-Moiz16/defi-platform",
+      "description": "Consent and audit-log layer for financial data sharing: only hashes, attestations and consent records go on-chain.",
+      "language": "Solidity",
+      "tags": ["blockchain", "privacy"]
+    },
+    {
+      "name": "ai-agent",
+      "link": "https://github.com/Abdul-Moiz16/ai-agent",
+      "description": "CLI coding agent that lets an LLM explore and edit a codebase through sandboxed tools.",
+      "language": "Python",
+      "tags": ["llm", "agents", "cli"]
+    },
+    {
+      "name": "ff-news-calendar",
+      "link": "https://github.com/Abdul-Moiz16/ff-news-calendar",
+      "description": "High-impact USD Forex Factory news as a live iCal feed, served from a Cloudflare Worker.",
+      "language": "JavaScript",
+      "tags": ["cloudflare", "ical"]
+    }
+  ],
+  "links": [
+    { "label": "GitHub", "detail": "Abdul-Moiz16", "icon": "github", "url": "https://github.com/Abdul-Moiz16" },
+    { "label": "LinkedIn", "detail": "Abdul Moiz Akbar", "icon": "linkedin", "url": "https://www.linkedin.com/in/abdul-moiz-akbar-771a851b5" },
+    { "label": "Email", "detail": "imoizsiddiqui@gmail.com", "icon": "email", "url": "mailto:imoizsiddiqui@gmail.com" }
+  ],
+  "languages": {
+    "exclude": ["Jupyter Notebook", "ASP.NET"],
+    "show": 6
+  },
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
