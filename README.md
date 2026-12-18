@@ -17,13 +17,18 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projects"></picture>
 
 <p>
-<a href="https://github.com/Abdul-Moiz16/steganography"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-steganography-dark.svg"><img src="profile/cards/project-steganography-light.svg" width="49%" alt="steganography: Embedding and detection pipeline comparing real photos with diffusion-generated images, with a web explorer for the results."></picture></a>
-<a href="https://github.com/Abdul-Moiz16/defi-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-defi-platform-dark.svg"><img src="profile/cards/project-defi-platform-light.svg" width="49%" alt="defi-platform: Consent and audit-log layer for financial data sharing: only hashes, attestations and consent records go on-chain."></picture></a>
+<a href="https://github.com/Abdul-Moiz16/steganography"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-steganography-dark.svg"><img src="profile/cards/project-steganography-light.svg" width="49%" alt="steganography: This repository implements an end-to-end steganographic embedding and detection pipeline for comparing real-photograph vs. diffusion-generated carriers (SDXL 1.0, FLUX.1-schnell) under non-adaptive LSB-style embeddings, with a web-based explorer for visualising results."></picture></a>
+<a href="https://github.com/Abdul-Moiz16/ml-agents-training-pipeline"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-ml-agents-training-pipeline-dark.svg"><img src="profile/cards/project-ml-agents-training-pipeline-light.svg" width="49%" alt="ml-agents-training-pipeline: The central topic is collection of data from real-time 3D video game enviroments with AI-controlled agents and predicting certain features of the training runs by using Machine Learning techniques with the collected data."></picture></a>
 </p>
 
 <p>
-<a href="https://github.com/Abdul-Moiz16/ai-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-ai-agent-dark.svg"><img src="profile/cards/project-ai-agent-light.svg" width="49%" alt="ai-agent: CLI coding agent that lets an LLM explore and edit a codebase through sandboxed tools."></picture></a>
-<a href="https://github.com/Abdul-Moiz16/ff-news-calendar"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-ff-news-calendar-dark.svg"><img src="profile/cards/project-ff-news-calendar-light.svg" width="49%" alt="ff-news-calendar: High-impact USD Forex Factory news as a live iCal feed, served from a Cloudflare Worker."></picture></a>
+<a href="https://github.com/Abdul-Moiz16/defi-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-defi-platform-dark.svg"><img src="profile/cards/project-defi-platform-light.svg" width="49%" alt="defi-platform: A blockchain-backed consent and audit-log layer for financial data sharing. Users keep their real data off-chain; the chain only ever stores identity hashes, issuer attestations, consent records, and an append-only access log."></picture></a>
+<a href="https://github.com/Abdul-Moiz16/GTFS-Routing"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-gtfs-routing-dark.svg"><img src="profile/cards/project-gtfs-routing-light.svg" width="49%" alt="GTFS-Routing: A JavaFX-based public transport routing application that provides route planning capabilities using GTFS (General Transit Feed Specification) data."></picture></a>
+</p>
+
+<p>
+<a href="https://github.com/Abdul-Moiz16/Gemini-Lite"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-gemini-lite-dark.svg"><img src="profile/cards/project-gemini-lite-light.svg" width="49%" alt="Gemini-Lite: A Java implementation of the Gemini-Lite protocol — a simplified, lightweight alternative to HTTP designed for minimal overhead and simplicity. This project includes a fully functional Client, Server, and Proxy, along with a benchmarking tool for performance analysis."></picture></a>
+<a href="https://github.com/Abdul-Moiz16/Chromatic-Numbers"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-chromatic-numbers-dark.svg"><img src="profile/cards/project-chromatic-numbers-light.svg" width="49%" alt="Chromatic-Numbers: Semester Group Project"></picture></a>
 </p>
 
 <p align="center">
