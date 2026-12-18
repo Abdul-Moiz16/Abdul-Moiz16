@@ -191,7 +191,7 @@ export async function stack({ t, config }) {
 export async function stats({ t, data }) {
   const P = 12;
   const metrics = [
-    ["commits", data.totals.commits],
+    ["contributions", data.totals.contributions], // the number above the profile graph
     ["PRs", data.totals.pullRequests],
     ["issues", data.totals.issues],
     ["stars", data.totals.stars],
@@ -213,9 +213,9 @@ export async function stats({ t, data }) {
     }
     const topY = base - Math.max(blocks, 1) * pitch - 6;
     body += `<text x="${num(cx)}" y="${topY}" font-size="22" text-anchor="middle" class="b a rise ${d(i * 0.25 + blocks * 0.1 + 0.2)}">${formatNumber(value)}</text>`;
-    body += `<text x="${num(cx)}" y="${base + 30}" font-size="15" text-anchor="middle" class="m">${label}</text>`;
+    body += `<text x="${num(cx)}" y="${base + 30}" font-size="${label.length > 8 ? 13 : 15}" text-anchor="middle" class="m">${label}</text>`;
   });
-  body += `<text x="${HALF - 40}" y="${base + 58}" font-size="11" text-anchor="end" class="m">commits: past year · the rest: all time</text>`;
+  body += `<text x="${HALF - 40}" y="${base + 58}" font-size="11" text-anchor="end" class="m">contributions: past year · the rest: all time</text>`;
   return frame({
     w: HALF,
     h: 400,
