@@ -8,7 +8,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me as a git log"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, Java, JavaScript, TypeScript, Solidity, C#, Bash, Node.js, Jupyter, Unity, Ethereum, Cloudflare, Actions, Git, Arch Linux, HTML"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, Java, Solidity, Bash, Jupyter, Ethereum, Cloudflare, Actions, Git, Arch Linux"></picture>
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats"></picture>
