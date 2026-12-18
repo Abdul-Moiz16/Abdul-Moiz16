@@ -13,9 +13,8 @@
   },
   "about": [
     { "message": "feat: building backends in Python and Go", "date": "now" },
-    { "message": "thesis: cryptography mistakes in DevOps & cloud code", "date": "Dec 2026" },
     { "message": "learn: DevOps, CI/CD and infrastructure", "date": "2026" },
-    { "message": "interest: cloud and applied cryptography", "date": "ongoing" },
+    { "message": "interest: cloud computing — AWS, Kubernetes, Docker", "date": "ongoing" },
     { "message": "init: first commit on GitHub", "date": "Oct 2024" }
   ],
   "stack": [
