@@ -71,6 +71,7 @@
   ],
   "languages": {
     "exclude": ["Jupyter Notebook", "ASP.NET"],
+    "excludeRepos": ["ml-agents-training-pipeline"],
     "show": 6
   },
   "colors": {

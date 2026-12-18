@@ -63,6 +63,20 @@ export function streaks(history) {
 }
 
 /**
+ * Code size per language, leaving out the repos named in `excludeRepos`.
+ * Falls back to the overall totals when there is no per-repo data (sample data).
+ */
+export function languageSizes(data, { excludeRepos = [] } = {}) {
+  if (!data.repoLanguages) return data.languages;
+  const sizes = new Map();
+  for (const { repo, languages } of data.repoLanguages) {
+    if (excludeRepos.includes(repo)) continue;
+    for (const { name, size } of languages) sizes.set(name, (sizes.get(name) ?? 0) + size);
+  }
+  return [...sizes].map(([name, size]) => ({ name, size })).sort((a, b) => b.size - a.size);
+}
+
+/**
  * Split 100 squares between languages by code size (largest remainder),
  * keeping the biggest `show` and folding the rest into "Other".
  */

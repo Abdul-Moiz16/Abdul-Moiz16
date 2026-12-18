@@ -113,6 +113,11 @@ const result = {
   calendar: calendarDays,
   history: [...history].sort(([a], [b]) => a.localeCompare(b)).map(([date, count]) => ({ date, count })),
   languages: [...languageSizes].map(([name, size]) => ({ name, size })).sort((a, b) => b.size - a.size),
+  // Per repo too, so config can leave whole repos out of the languages card.
+  repoLanguages: repos.map((repo) => ({
+    repo: repo.name,
+    languages: repo.languages.edges.map((edge) => ({ name: edge.node.name, size: edge.size })),
+  })),
 };
 
 await mkdir(new URL("data/", here), { recursive: true });

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { d, esc, frame, num, rng } from "./svg.mjs";
 import { pixelText } from "./pixelfont.mjs";
 import { icon } from "./icons.mjs";
-import { languageSquares, streaks } from "./data.mjs";
+import { languageSizes, languageSquares, streaks } from "./data.mjs";
 
 const FULL = 1280;
 const HALF = 630;
@@ -233,7 +233,7 @@ export async function stats({ t, data }) {
 // 5. Languages: 100 squares, one per percent of code.
 export async function languages({ t, config, data }) {
   const P = 12;
-  const groups = languageSquares(data.languages, config.languages);
+  const groups = languageSquares(languageSizes(data, config.languages), config.languages);
   // Neighbouring languages alternate strong and soft shades so they stay apart.
   const colors = [7, 4, 6, 3, 5, 2, 1].map((k) => t.shades[k]);
   const fills = groups.flatMap((g, i) => Array(g.squares).fill(colors[Math.min(i, colors.length - 1)]));
