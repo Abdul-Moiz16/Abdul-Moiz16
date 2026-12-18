@@ -9,6 +9,11 @@ const root = new URL("../", here);
 const config = JSON.parse(await readFile(new URL("config.json", here), "utf8"));
 const data = await loadData(new URL("data/github.json", here));
 
+// Projects: the repos pinned on GitHub when there is fetched data, else the list in config.
+const pinned = config.projectsFrom === "pinned" && data.pinned?.length > 0;
+const projects = pinned ? data.pinned : config.projects;
+const view = { ...config, projects, projectsNote: pinned ? "pinned on GitHub" : "selected public repositories" };
+
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // Each entry: file name, how to draw it, alt text, and where it links (if anywhere).
@@ -19,7 +24,7 @@ const entries = [
   { name: "languages", draw: cards.languages, alt: "Languages by code size" },
   { name: "streak", draw: cards.streak, alt: "Contribution streak" },
   { name: "projects", draw: cards.projectsHeading, alt: "Projects" },
-  ...config.projects.slice(0, 4).map((p, index) => ({
+  ...projects.slice(0, 6).map((p, index) => ({
     name: `project-${slug(p.name)}`,
     draw: (args) => cards.project({ ...args, project: p, index }),
     alt: `${p.name}: ${p.description}`,
@@ -40,7 +45,7 @@ await mkdir(cardsDir, { recursive: true });
 for (const mode of ["light", "dark"]) {
   const t = theme(config.colors, mode);
   for (const entry of entries) {
-    const svg = await entry.draw({ t, config, data });
+    const svg = await entry.draw({ t, config: view, data });
     await writeFile(new URL(`${entry.name}-${mode}.svg`, cardsDir), svg);
   }
 }

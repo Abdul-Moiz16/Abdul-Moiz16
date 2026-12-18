@@ -30,6 +30,17 @@ query ($login: String!) {
     name
     createdAt
     followers { totalCount }
+    pinnedItems(first: 6, types: REPOSITORY) {
+      nodes {
+        ... on Repository {
+          name
+          url
+          description
+          primaryLanguage { name color }
+          repositoryTopics(first: 3) { nodes { topic { name } } }
+        }
+      }
+    }
     pullRequests { totalCount }
     issues { totalCount }
     repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
@@ -117,6 +128,15 @@ const result = {
   languages: [...languageSizes]
     .map(([name, size]) => ({ name, size, color: languageColors.get(name) ?? null }))
     .sort((a, b) => b.size - a.size),
+  // The repos pinned on the profile, for the project cards.
+  pinned: user.pinnedItems.nodes.map((repo) => ({
+    name: repo.name,
+    link: repo.url,
+    description: repo.description ?? "",
+    language: repo.primaryLanguage?.name ?? "",
+    languageColor: repo.primaryLanguage?.color ?? null,
+    tags: repo.repositoryTopics.nodes.map((node) => node.topic.name),
+  })),
   // Per repo too, so config can leave whole repos out of the languages card.
   repoLanguages: repos.map((repo) => ({
     repo: repo.name,

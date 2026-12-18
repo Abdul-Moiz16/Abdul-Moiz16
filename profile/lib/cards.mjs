@@ -294,7 +294,7 @@ export async function streak({ t, data }) {
 export async function projectsHeading({ t, config }) {
   const P = 10;
   const random = rng("projects");
-  let body = `<text x="40" y="80" font-size="15" class="m a rise ${d(0.1)}">selected public repositories</text>`;
+  let body = `<text x="40" y="80" font-size="15" class="m a rise ${d(0.1)}">${esc(config.projectsNote ?? "")}</text>`;
   for (let i = 0; i < 24; i++) {
     const level = 1 + Math.floor(random() * 4);
     body += sq(FULL - 40 - (24 - i) * 22 + 4, 40, 18, t.levels[level], `a pop ${d(i * 0.05)}`, 3);
@@ -307,7 +307,7 @@ export async function projectsHeading({ t, config }) {
     keyframes: ["pop", "rise"],
     label: "projects",
     title: "Projects",
-    desc: `Selected public repositories: ${config.projects.map((p) => p.name).join(", ")}.`,
+    desc: `Projects (${config.projectsNote}): ${config.projects.map((p) => p.name).join(", ")}.`,
     body,
   });
 }
@@ -323,15 +323,19 @@ export async function project({ t, project: p, index }) {
     }
   }
   body += `<text x="40" y="62" font-size="24" class="b a rise ${d(0.1)}">${esc(p.name)}</text>`;
-  wrap(p.description, 52)
-    .slice(0, 3)
-    .forEach((line, i) => {
-      body += `<text x="40" y="${102 + i * 24}" font-size="16" class="m a rise ${d(0.2 + i * 0.08)}">${esc(line)}</text>`;
-    });
+  // Up to three lines of description; a longer one ends in "…".
+  const lines = wrap(p.description || "No description yet.", 52);
+  if (lines.length > 3) lines.splice(2, Infinity, lines[2].replace(/[\s,.;:—-]*\S*$/, "") + "…");
+  lines.forEach((line, i) => {
+    body += `<text x="40" y="${102 + i * 24}" font-size="16" class="m a rise ${d(0.2 + i * 0.08)}">${esc(line)}</text>`;
+  });
   let x = 40;
-  let tags = sq(x, 166, 14, t.accent, "", 3) + `<text x="${x + 22}" y="178" font-size="14">${esc(p.language)}</text>`;
-  x += 22 + p.language.length * 8.4 + 20;
-  for (const tag of p.tags.slice(0, 3)) {
+  let tags = "";
+  if (p.language) {
+    tags += sq(x, 166, 14, p.languageColor ?? t.accent, "", 3) + `<text x="${x + 22}" y="178" font-size="14">${esc(p.language)}</text>`;
+    x += 22 + p.language.length * 8.4 + 20;
+  }
+  for (const tag of (p.tags ?? []).slice(0, 3)) {
     const w = tag.length * 7.8 + 22;
     tags +=
       `<rect x="${num(x)}" y="160" width="${num(w)}" height="26" rx="13" fill="${t.levels[0]}" stroke="${t.border}"/>` +
@@ -346,7 +350,7 @@ export async function project({ t, project: p, index }) {
     period: P,
     keyframes: ["pop", "rise"],
     title: p.name,
-    desc: `${p.description} Language: ${p.language}. Tags: ${p.tags.join(", ")}.`,
+    desc: [p.description, p.language && `Language: ${p.language}.`, p.tags?.length && `Tags: ${p.tags.join(", ")}.`].filter(Boolean).join(" "),
     body,
   });
 }
