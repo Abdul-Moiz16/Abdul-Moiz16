@@ -23,12 +23,12 @@
 
 <p>
 <a href="https://github.com/Abdul-Moiz16/defi-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-defi-platform-dark.svg"><img src="profile/cards/project-defi-platform-light.svg" width="49%" alt="defi-platform: A blockchain-backed consent and audit-log layer for financial data sharing. Users keep their real data off-chain; the chain only ever stores identity hashes, issuer attestations, consent records, and an append-only access log."></picture></a>
-<a href="https://github.com/Abdul-Moiz16/GTFS-Routing"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-gtfs-routing-dark.svg"><img src="profile/cards/project-gtfs-routing-light.svg" width="49%" alt="GTFS-Routing: A JavaFX-based public transport routing application that provides route planning capabilities using GTFS (General Transit Feed Specification) data."></picture></a>
+<a href="https://github.com/Abdul-Moiz16/LargeScale-IT"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-largescale-it-dark.svg"><img src="profile/cards/project-largescale-it-light.svg" width="49%" alt="LargeScale-IT: A food delivery REST API: customers order from restaurants, couriers deliver. You log in with the university GitLab, and your GitLab groups decide your role."></picture></a>
 </p>
 
 <p>
+<a href="https://github.com/Abdul-Moiz16/GTFS-Routing"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-gtfs-routing-dark.svg"><img src="profile/cards/project-gtfs-routing-light.svg" width="49%" alt="GTFS-Routing: A JavaFX-based public transport routing application that provides route planning capabilities using GTFS (General Transit Feed Specification) data."></picture></a>
 <a href="https://github.com/Abdul-Moiz16/Gemini-Lite"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-gemini-lite-dark.svg"><img src="profile/cards/project-gemini-lite-light.svg" width="49%" alt="Gemini-Lite: A Java implementation of the Gemini-Lite protocol — a simplified, lightweight alternative to HTTP designed for minimal overhead and simplicity. This project includes a fully functional Client, Server, and Proxy, along with a benchmarking tool for performance analysis."></picture></a>
-<a href="https://github.com/Abdul-Moiz16/Chromatic-Numbers"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-chromatic-numbers-dark.svg"><img src="profile/cards/project-chromatic-numbers-light.svg" width="49%" alt="Chromatic-Numbers: Semester Group Project"></picture></a>
 </p>
 
 <p align="center">
