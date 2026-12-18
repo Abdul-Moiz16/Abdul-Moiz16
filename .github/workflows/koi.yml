@@ -23,8 +23,6 @@ jobs:
       - uses: yalongwastaken/git-koi@v1
         with:
           body: white
-          # Same shape as the languages card (630x400) so they sit side by side.
-          size: 403x256
           output-dir: koi
           # To write a line about today's koi into README.md between
           # <!-- koi-line:start --> and <!-- koi-line:end --> markers:

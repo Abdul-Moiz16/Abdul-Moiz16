@@ -45,6 +45,9 @@ for (const mode of ["light", "dark"]) {
   }
 }
 
+// An empty image used to space the koi away from the languages card.
+await writeFile(new URL("spacer.svg", cardsDir), '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="1" viewBox="0 0 100 1"></svg>\n');
+
 const byName = Object.fromEntries(entries.map((e) => [e.name, e]));
 const projectNames = entries.filter((e) => e.name.startsWith("project-")).map((e) => e.name);
 const linkNames = entries.filter((e) => e.name.startsWith("link-")).map((e) => e.name);
@@ -57,8 +60,9 @@ function layout(img) {
     for (let i = 0; i < names.length; i += 2) rows.push(`<p>\n${names.slice(i, i + 2).map((n) => img(n, "49%")).join("\n")}\n</p>`);
     return rows;
   };
+  // A square koi at 31% is as tall as a 630x400 card at 49%; the spacer centres it in the right half.
   const koi = config.koi
-    ? `<a href="${esc(config.koi.link)}"><img src="KOI" width="${config.koi.width}" alt="My koi, redrawn every night from my GitHub activity"></a>`
+    ? `<img src="SPACER" width="9%" alt="">\n<a href="${esc(config.koi.link)}"><img src="KOI" width="${config.koi.width}" alt="My koi, redrawn every night from my GitHub activity"></a>`
     : "";
   return [
     full("header"),
@@ -83,7 +87,8 @@ const readme = layout((name, width) =>
   ),
 )
   .join("\n\n")
-  .replaceAll('src="KOI"', `src="${esc(config.koi?.src ?? "")}"`);
+  .replaceAll('src="KOI"', `src="${esc(config.koi?.src ?? "")}"`)
+  .replaceAll('src="SPACER"', 'src="profile/cards/spacer.svg"');
 
 await writeFile(
   new URL("README.md", root),
@@ -94,7 +99,8 @@ await writeFile(
 const previewFor = (mode) =>
   layout((name, width) => wrapLink(name, `<img src="cards/${name}-${mode}.svg" width="${width}" alt="${esc(byName[name].alt)}">`))
     .join("\n")
-    .replaceAll('src="KOI"', `src="../${esc(config.koi?.src ?? "")}"`);
+    .replaceAll('src="KOI"', `src="../${esc(config.koi?.src ?? "")}"`)
+    .replaceAll('src="SPACER"', 'src="cards/spacer.svg"');
 await writeFile(
   new URL("preview.html", here),
   `<!doctype html><meta charset="utf-8"><title>Profile preview</title>
