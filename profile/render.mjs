@@ -16,7 +16,6 @@ const entries = [
   { name: "header", draw: cards.header, alt: `${config.header.fullName}: ${config.header.role.split("|").map((s) => s.trim()).join(", ")}. ${config.header.location}` },
   { name: "about", draw: cards.about, alt: "About me as a git log" },
   { name: "stack", draw: cards.stack, alt: `Stack: ${config.stack.map((s) => s.name).join(", ")}` },
-  { name: "stats", draw: cards.stats, alt: "GitHub stats" },
   { name: "languages", draw: cards.languages, alt: "Languages by code size" },
   { name: "streak", draw: cards.streak, alt: "Contribution streak" },
   { name: "projects", draw: cards.projectsHeading, alt: "Projects" },
@@ -59,14 +58,13 @@ function layout(img) {
     return rows;
   };
   const koi = config.koi
-    ? `<p align="center">\n<a href="${esc(config.koi.link)}"><img src="KOI" width="${config.koi.width}" alt="My koi, redrawn every night from my GitHub activity"></a>\n</p>`
-    : null;
+    ? `<a href="${esc(config.koi.link)}"><img src="KOI" width="${config.koi.width}" alt="My koi, redrawn every night from my GitHub activity"></a>`
+    : "";
   return [
     full("header"),
     full("about"),
     full("stack"),
-    `<p>\n${img("stats", "49%")}\n${img("languages", "49%")}\n</p>`,
-    koi,
+    `<p>\n${img("languages", "49%")}\n${koi}\n</p>`,
     full("streak"),
     full("projects"),
     ...pairs(projectNames),

@@ -187,50 +187,7 @@ export async function stack({ t, config }) {
   });
 }
 
-// 4. Stats: towers of blocks on a log scale, with the number on top.
-export async function stats({ t, data }) {
-  const P = 12;
-  const metrics = [
-    ["contributions", data.totals.contributions], // the number above the profile graph
-    ["PRs", data.totals.pullRequests],
-    ["issues", data.totals.issues],
-    ["stars", data.totals.stars],
-    ["repos", data.totals.repos],
-  ];
-  const maxBlocks = 8;
-  const block = 26;
-  const pitch = 30;
-  const base = 330;
-  const column = (HALF - 80) / metrics.length;
-  const biggest = Math.max(1, ...metrics.map(([, v]) => v));
-  let body = "";
-  metrics.forEach(([label, value], i) => {
-    const cx = 40 + column * i + column / 2;
-    const blocks = value > 0 ? Math.max(1, Math.round((maxBlocks * Math.log10(value + 1)) / Math.log10(biggest + 1))) : 0;
-    for (let k = 0; k < Math.max(blocks, 1); k++) {
-      const shade = blocks ? t.shades[1 + Math.round((k / (maxBlocks - 1)) * 6)] : t.levels[0];
-      body += sq(cx - block / 2, base - (k + 1) * pitch + (pitch - block), block, shade, blocks ? `a drop ${d(i * 0.25 + k * 0.1)}` : "", 4);
-    }
-    const topY = base - Math.max(blocks, 1) * pitch - 6;
-    body += `<text x="${num(cx)}" y="${topY}" font-size="22" text-anchor="middle" class="b a rise ${d(i * 0.25 + blocks * 0.1 + 0.2)}">${formatNumber(value)}</text>`;
-    body += `<text x="${num(cx)}" y="${base + 30}" font-size="${label.length > 8 ? 13 : 15}" text-anchor="middle" class="m">${label}</text>`;
-  });
-  body += `<text x="${HALF - 40}" y="${base + 58}" font-size="11" text-anchor="end" class="m">contributions: past year · the rest: all time</text>`;
-  return frame({
-    w: HALF,
-    h: 400,
-    t,
-    period: P,
-    keyframes: ["drop", "rise"],
-    label: "stats",
-    sample: data.sample,
-    title: "GitHub stats",
-    desc: metrics.map(([label, value]) => `${label}: ${value}`).join(", ") + (data.sample ? " (sample data)" : ""),
-    body,
-  });
-}
-
-// 5. Languages: 100 squares, one per percent of code.
+// 4. Languages: 100 squares, one per percent of code.
 export async function languages({ t, config, data }) {
   const P = 12;
   const groups = languageSquares(languageSizes(data, config.languages), config.languages);
@@ -269,7 +226,7 @@ export async function languages({ t, config, data }) {
   });
 }
 
-// 6. Streak: the year graph, with the longest streak lighting up day by day.
+// 5. Streak: the year graph, with the longest streak lighting up day by day.
 export async function streak({ t, data }) {
   const P = 14;
   const { longest, current } = streaks(data.history);
@@ -332,7 +289,7 @@ export async function streak({ t, data }) {
   });
 }
 
-// 7. Projects: a heading card, then one card per repo.
+// 6. Projects: a heading card, then one card per repo.
 export async function projectsHeading({ t, config }) {
   const P = 10;
   const random = rng("projects");
@@ -393,7 +350,7 @@ export async function project({ t, project: p, index }) {
   });
 }
 
-// 8. Links: one small button per link.
+// 7. Links: one small button per link.
 export async function link({ t, link: l }) {
   const P = 10;
   const body =
@@ -414,7 +371,7 @@ export async function link({ t, link: l }) {
   });
 }
 
-// 9. Footer: git push, a bar of squares filling up, then "Everything up-to-date".
+// 8. Footer: git push, a bar of squares filling up, then "Everything up-to-date".
 export async function footer({ t }) {
   const P = 10;
   const command = "$ git push origin main";
