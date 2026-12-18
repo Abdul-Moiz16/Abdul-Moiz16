@@ -258,17 +258,18 @@ export async function streak({ t, data }) {
   });
 
   const sx = 1030;
+  const allTime = data.history.reduce((sum, day) => sum + day.count, 0);
+  const dayCount = (n) => `${n} ${n === 1 ? "day" : "days"}`;
   const blocks = [
-    ["contributions", formatNumber(data.totals.contributions), "in the past year"],
-    ["current streak", `${current.length} ${current.length === 1 ? "day" : "days"}`, dateRange(current.start, current.end)],
-    ["longest streak", `${longest.length} ${longest.length === 1 ? "day" : "days"}`, dateRange(longest.start, longest.end)],
+    ["all-time contributions", formatNumber(allTime)],
+    ["current streak", dayCount(current.length)],
+    ["longest streak", dayCount(longest.length)],
   ];
-  blocks.forEach(([label, value, note], i) => {
-    const y = 92 + i * 72;
+  blocks.forEach(([label, value], i) => {
+    const y = 100 + i * 62;
     body +=
       `<g class="a rise ${d(0.6 + i * 0.2)}"><text x="${sx}" y="${y}" font-size="13" class="m">${label}</text>` +
-      `<text x="${sx}" y="${y + 28}" font-size="24" class="b${i === 2 ? " ac" : ""}">${esc(value)}</text>` +
-      `<text x="${sx}" y="${y + 46}" font-size="12" class="m">${esc(note)}</text></g>`;
+      `<text x="${sx}" y="${y + 30}" font-size="26" class="b${i === 2 ? " ac" : ""}">${esc(value)}</text></g>`;
   });
   const extraCss = `@keyframes lit{0%{opacity:0}2%{opacity:1}88%{opacity:1}93%,100%{opacity:0}}.lit{animation-name:lit}`;
   return frame({
@@ -282,7 +283,7 @@ export async function streak({ t, data }) {
     sample: data.sample,
     title: "Contribution streak",
     desc:
-      `${data.totals.contributions} contributions in the past year. Current streak ${current.length} days, ` +
+      `${data.history.reduce((sum, day) => sum + day.count, 0)} contributions all time. Current streak ${current.length} days, ` +
       `longest streak ${longest.length} days (${dateRange(longest.start, longest.end)}).` +
       (data.sample ? " Sample data." : ""),
     body,
