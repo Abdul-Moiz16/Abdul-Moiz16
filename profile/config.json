@@ -12,9 +12,10 @@
     "link": "https://github.com/yalongwastaken/git-koi"
   },
   "about": [
-    { "message": "build: a GitHub profile that draws itself in squares", "date": "Dec 2026" },
-    { "message": "feat: Forex Factory news as a live iCal feed", "date": "Nov 2026" },
-    { "message": "feat: on-chain consent and audit log for financial data", "date": "Sep 2026" },
+    { "message": "feat: building backends in Python and Go", "date": "now" },
+    { "message": "thesis: cryptography mistakes in DevOps & cloud code", "date": "Dec 2026" },
+    { "message": "learn: DevOps, CI/CD and infrastructure", "date": "2026" },
+    { "message": "interest: cloud and applied cryptography", "date": "ongoing" },
     { "message": "init: first commit on GitHub", "date": "Oct 2024" }
   ],
   "stack": [
