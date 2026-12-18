@@ -106,6 +106,12 @@ export async function header({ t, config }) {
   });
 }
 
+// A commit message with its type ("feat:", "learn:" ...) in bold accent.
+function message(text) {
+  const match = /^([\w-]+:)\s*(.*)$/.exec(text);
+  return match ? `<tspan class="b ac">${esc(match[1])}</tspan> <tspan>${esc(match[2])}</tspan>` : `<tspan>${esc(text)}</tspan>`;
+}
+
 // 2. About: a git log --graph where each line about me is a commit.
 export async function about({ t, config }) {
   const P = 12;
@@ -123,7 +129,7 @@ export async function about({ t, config }) {
     body += sq(57, y - 7, 14, i === 0 ? t.full : t.accent, `a pop ${d(delay)}`, 3);
     body +=
       `<text x="96" y="${y + 6}" font-size="19" class="a rise ${d(delay + 0.1)}">` +
-      `<tspan class="ac">${hash}</tspan>${i === 0 ? ` <tspan class="b ac">(HEAD -&gt; main)</tspan>` : ""} <tspan>${esc(item.message)}</tspan></text>`;
+      `<tspan class="m">${hash}</tspan>${i === 0 ? ` <tspan class="b ac">(HEAD -&gt; main)</tspan>` : ""} ${message(item.message)}</text>`;
     body += `<text x="${FULL - 40}" y="${y + 6}" font-size="16" text-anchor="end" class="m a rise ${d(delay + 0.15)}">${esc(item.date)}</text>`;
   });
   const extraCss =
