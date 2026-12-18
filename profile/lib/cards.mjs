@@ -38,37 +38,22 @@ function wrap(text, max) {
   return lines;
 }
 
-// 1. Header: photo as squares on the left, name in pixel letters on the right.
-export async function header({ t, config, face }) {
+// 1. Header: the name in pixel letters, then the role and location.
+export async function header({ t, config }) {
   const P = 14;
   const random = rng(`header:${config.header.name}`);
   let body = "";
 
-  // The face: brightness becomes shade; flipped between modes so it always reads as a face.
-  const G = face.length;
-  const area = 360;
-  const cell = area / G;
-  const px = 40;
-  const py = 30;
-  face.forEach((row, y) =>
-    row.forEach((v, x) => {
-      const level = v === null ? 0 : 1 + Math.min(6, Math.floor((t.mode === "dark" ? v : 1 - v) * 7));
-      body += sq(px + x * cell + 0.7, py + y * cell + 0.7, cell - 1.4, t.shades[level], `a pop ${d((x + y) * 0.022)}`, 1.6);
-    }),
-  );
-
   // The name: a random contribution graph whose name squares light up left to right.
-  const name = pixelText(config.header.name.slice(0, 8));
+  const name = pixelText(config.header.name);
   const cols = name.width + 4;
   const rows = name.height + 2;
-  const left = 450;
-  const room = FULL - 40 - left;
-  const step = Math.min(30, Math.floor(room / cols));
+  const step = Math.min(30, Math.floor((FULL - 80) / cols));
   const size = step - 4;
-  const gx = left + Math.floor((room - cols * step) / 2);
-  const gy = Math.round((420 - (rows * step + 83)) / 2); // name, role and location centred as a block
+  const gw = cols * step;
+  const gx = Math.round((FULL - gw) / 2);
+  const gy = 48;
   const lit = [];
-  let cells = "";
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
       const r = random();
@@ -77,21 +62,29 @@ export async function header({ t, config, face }) {
       const cx = gx + x * step;
       const cy = gy + y * step;
       if (on) lit.push(sq(cx, cy, size, "#000", "", 3));
-      cells += sq(cx, cy, size, on ? t.full : t.levels[0], `a ${on ? "n" : "g"}${start} ${d(x * 0.05)}`, 3);
+      body += sq(cx, cy, size, on ? t.full : t.levels[0], `a ${on ? "n" : "g"}${start} ${d(x * 0.04)}`, 3);
     }
   }
-  const gw = cols * step;
-  body += cells;
   body +=
     `<defs><clipPath id="name">${lit.join("")}</clipPath>` +
     `<linearGradient id="shine"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` +
     `<g clip-path="url(#name)"><rect class="sweep" x="${gx - 220}" y="${gy}" width="220" height="${rows * step}" fill="url(#shine)"/></g>`;
 
-  const textY = gy + rows * step + 50;
-  body += `<text x="${gx}" y="${textY}" font-size="24" class="b a rise ${d(1.6)}">${esc(config.header.role)}</text>`;
+  // The role, with its "|" separators in the accent colour.
+  const roleY = gy + rows * step + 58;
+  const parts = config.header.role.split("|").map((part) => esc(part.trim()));
   body +=
-    `<g class="a rise ${d(1.8)}">${sq(gx, textY + 22, 12, t.accent, "", 2)}` +
-    `<text x="${gx + 22}" y="${textY + 33}" font-size="18" class="m">${esc(config.header.location)}</text></g>`;
+    `<text x="${FULL / 2}" y="${roleY}" font-size="26" text-anchor="middle" class="b a rise ${d(1.8)}">` +
+    parts.map((part, i) => (i ? `<tspan class="ac" dx="16">|</tspan><tspan dx="16">${part}</tspan>` : part)).join("") +
+    `</text>`;
+
+  // The location, centred, with a square as its pin.
+  const locY = roleY + 42;
+  const locWidth = 22 + config.header.location.length * 10.8;
+  const lx = FULL / 2 - locWidth / 2;
+  body +=
+    `<g class="a rise ${d(2)}">${sq(lx, locY - 12, 12, t.accent, "", 2)}` +
+    `<text x="${num(lx + 22)}" y="${locY}" font-size="18" class="m">${esc(config.header.location)}</text></g>`;
 
   let extraCss = `.sweep{animation:sweep ${P}s linear infinite}@keyframes sweep{0%,48%{transform:translateX(0)}62%,100%{transform:translateX(${gw + 220}px)}}`;
   for (let k = 0; k <= 4; k++) {
@@ -102,13 +95,13 @@ export async function header({ t, config, face }) {
 
   return frame({
     w: FULL,
-    h: 420,
+    h: locY + 46,
     t,
     period: P,
     keyframes: ["pop", "rise"],
     extraCss,
-    title: `${config.header.fullName}`,
-    desc: `${config.header.fullName}: ${config.header.role}, ${config.header.location}. Photo and name drawn in contribution squares.`,
+    title: config.header.fullName,
+    desc: `${config.header.fullName}: ${parts.join(", ")}. ${config.header.location}. Name drawn in contribution squares.`,
     body,
   });
 }

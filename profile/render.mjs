@@ -1,8 +1,6 @@
 // Draws every card in light and dark into profile/cards/, then writes README.md and a local preview page.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import { theme, esc } from "./lib/svg.mjs";
-import { faceGrid } from "./lib/face.mjs";
 import { loadData } from "./lib/data.mjs";
 import * as cards from "./lib/cards.mjs";
 
@@ -10,13 +8,12 @@ const here = new URL(".", import.meta.url);
 const root = new URL("../", here);
 const config = JSON.parse(await readFile(new URL("config.json", here), "utf8"));
 const data = await loadData(new URL("data/github.json", here));
-const face = await faceGrid(fileURLToPath(new URL(config.photo.file, here)), config.photo);
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // Each entry: file name, how to draw it, alt text, and where it links (if anywhere).
 const entries = [
-  { name: "header", draw: cards.header, alt: `${config.header.fullName}: ${config.header.role}, ${config.header.location}` },
+  { name: "header", draw: cards.header, alt: `${config.header.fullName}: ${config.header.role.split("|").map((s) => s.trim()).join(", ")}. ${config.header.location}` },
   { name: "about", draw: cards.about, alt: "About me as a git log" },
   { name: "stack", draw: cards.stack, alt: `Stack: ${config.stack.map((s) => s.name).join(", ")}` },
   { name: "stats", draw: cards.stats, alt: "GitHub stats" },
@@ -44,7 +41,7 @@ await mkdir(cardsDir, { recursive: true });
 for (const mode of ["light", "dark"]) {
   const t = theme(config.colors, mode);
   for (const entry of entries) {
-    const svg = await entry.draw({ t, config, data, face });
+    const svg = await entry.draw({ t, config, data });
     await writeFile(new URL(`${entry.name}-${mode}.svg`, cardsDir), svg);
   }
 }

@@ -49,7 +49,7 @@ export function theme(colors, mode) {
     levels: c.squares, // empty .. full, 5 steps
     accent: c.squares[3],
     full: c.squares[4],
-    shades: [c.squares[0], ...ramp(c.squares.slice(1), 7)], // empty + 7 face shades
+    shades: [c.squares[0], ...ramp(c.squares.slice(1), 7)], // empty + 7 shades for towers and languages
   };
 }
 

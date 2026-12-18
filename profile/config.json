@@ -1,15 +1,10 @@
 {
   "username": "Abdul-Moiz16",
   "header": {
-    "name": "ABDUL",
+    "name": "ABDUL MOIZ",
     "fullName": "Abdul Moiz Akbar",
-    "role": "Developer building security, blockchain and AI tools",
+    "role": "Backend | DevOps | Cloud | AI | ML",
     "location": "Maastricht, Netherlands"
-  },
-  "photo": {
-    "file": "avatar.jpg",
-    "crop": { "left": 158, "top": 5, "size": 180 },
-    "gamma": 0.6
   },
   "koi": {
     "src": "koi/koi.gif",
