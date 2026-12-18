@@ -46,6 +46,7 @@ export async function header({ t, config }) {
 
   // The name: a random contribution graph whose name squares light up left to right.
   const name = pixelText(config.header.name);
+  const nameFill = config.header.nameColor?.[t.mode] ?? t.full;
   const cols = name.width + 4;
   const rows = name.height + 2;
   const step = Math.min(30, Math.floor((FULL - 80) / cols));
@@ -62,7 +63,7 @@ export async function header({ t, config }) {
       const cx = gx + x * step;
       const cy = gy + y * step;
       if (on) lit.push(sq(cx, cy, size, "#000", "", 3));
-      body += sq(cx, cy, size, on ? t.full : t.levels[0], `a ${on ? "n" : "g"}${start} ${d(x * 0.04)}`, 3);
+      body += sq(cx, cy, size, on ? nameFill : t.levels[0], `a ${on ? "n" : "g"}${start} ${d(x * 0.04)}`, 3);
     }
   }
   body +=
@@ -90,7 +91,7 @@ export async function header({ t, config }) {
   for (let k = 0; k <= 4; k++) {
     extraCss +=
       `@keyframes g${k}{0%,30%{fill:${t.levels[k]}}38%,100%{fill:${t.levels[0]}}}.g${k}{animation-name:pop,g${k}}` +
-      `@keyframes n${k}{0%,30%{fill:${t.levels[k]}}35%,100%{fill:${t.full}}}.n${k}{animation-name:pop,n${k}}`;
+      `@keyframes n${k}{0%,30%{fill:${t.levels[k]}}35%,100%{fill:${nameFill}}}.n${k}{animation-name:pop,n${k}}`;
   }
 
   return frame({

@@ -4,7 +4,8 @@
     "name": "ABDUL MOIZ",
     "fullName": "Abdul Moiz Akbar",
     "role": "Backend | DevOps | Cloud | AI | ML",
-    "location": "Maastricht, Netherlands"
+    "location": "Maastricht, Netherlands",
+    "nameColor": { "light": "#9A0B10", "dark": "#B5121B" }
   },
   "koi": {
     "src": "koi/koi.gif",
