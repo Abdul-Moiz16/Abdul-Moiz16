@@ -14,30 +14,15 @@ permissions:
 concurrency: cards
 
 env:
-  STATS: username=Abdul-Moiz16&hide_border=true&disable_animations=true&bg_color=00000000&card_width=400&show_icons=true&rank_icon=github
   LANGS: username=Abdul-Moiz16&hide_border=true&disable_animations=true&bg_color=00000000&card_width=400&layout=compact&size_weight=0&count_weight=1&langs_count=6&hide=html%2Ccss%2Cjupyter+notebook%2Cshell%2Cdockerfile%2Cbatchfile%2Cpowershell%2Cshaderlab%2Casp.net%2Cmakefile&custom_title=Languages+by+repo+count
-  LIGHT: title_color=0969da&text_color=1f2328&icon_color=0969da&ring_color=0969da
-  DARK: title_color=58a6ff&text_color=c9d1d9&icon_color=79c0ff&ring_color=58a6ff
+  LIGHT: title_color=0969da&text_color=1f2328&icon_color=0969da
+  DARK: title_color=58a6ff&text_color=c9d1d9&icon_color=79c0ff
 
 jobs:
   cards:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Draw the stats card, light
-        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with:
-          card: stats
-          options: ${{ env.STATS }}&${{ env.LIGHT }}
-          path: cards/stats-light.svg
-          fail_on_error: "true"
-      - name: Draw the stats card, dark
-        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with:
-          card: stats
-          options: ${{ env.STATS }}&${{ env.DARK }}
-          path: cards/stats-dark.svg
-          fail_on_error: "true"
       - name: Draw the languages card, light
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:

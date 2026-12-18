@@ -10,12 +10,6 @@
 <br clear="all">
 <a href="https://github.com/Abdul-Moiz16?tab=repositories">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark.svg">
-    <img align="left" width="45%" src="cards/stats-light.svg" alt="Abdul Moiz Akbar's GitHub stats">
-  </picture>
-</a>
-<a href="https://github.com/Abdul-Moiz16?tab=repositories">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="cards/languages-dark.svg">
     <img align="right" width="45%" src="cards/languages-light.svg" alt="Languages by repo count">
   </picture>
