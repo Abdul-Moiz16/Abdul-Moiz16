@@ -63,10 +63,10 @@ function layout(img) {
     : null;
   return [
     full("header"),
-    koi,
     full("about"),
     full("stack"),
     `<p>\n${img("stats", "49%")}\n${img("languages", "49%")}\n</p>`,
+    koi,
     full("streak"),
     full("projects"),
     ...pairs(projectNames),
