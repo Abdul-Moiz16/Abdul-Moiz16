@@ -13,6 +13,8 @@ const LINE_ICONS = {
   linkedin:
     '<rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M7.5 10.5v6M7.5 7.5v.01M11.5 16.5v-6M11.5 13c0-1.7 1-2.6 2.4-2.6 1.5 0 2.6 1 2.6 2.9v3.2"/>',
   email: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/>',
+  // simple-icons dropped the AWS logo, so AWS gets a cloud.
+  aws: '<path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/>',
   // simple-icons dropped the Java logo, so Java gets a steaming cup.
   java: '<path d="M4.5 10.5h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11.5h1.5a2.5 2.5 0 0 1 0 5h-1.8"/><path d="M3 22h16"/><path d="M8.5 2.5c-1.2 1.3 1.2 2.2 0 4M12.5 2.5c-1.2 1.3 1.2 2.2 0 4"/>',
 };

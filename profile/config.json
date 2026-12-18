@@ -19,15 +19,19 @@
   ],
   "stack": [
     { "name": "Python", "icon": "python" },
+    { "name": "Go", "icon": "go" },
     { "name": "Java", "icon": "java" },
-    { "name": "Solidity", "icon": "solidity" },
     { "name": "Bash", "icon": "gnubash" },
-    { "name": "Jupyter", "icon": "jupyter" },
-    { "name": "Ethereum", "icon": "ethereum" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Kubernetes", "icon": "kubernetes" },
+    { "name": "AWS", "icon": "aws" },
     { "name": "Cloudflare", "icon": "cloudflareworkers" },
     { "name": "Actions", "icon": "githubactions" },
     { "name": "Git", "icon": "git" },
-    { "name": "Arch Linux", "icon": "archlinux" }
+    { "name": "Arch Linux", "icon": "archlinux" },
+    { "name": "Solidity", "icon": "solidity" },
+    { "name": "Ethereum", "icon": "ethereum" },
+    { "name": "Jupyter", "icon": "jupyter" }
   ],
   "projects": [
     {
