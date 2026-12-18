@@ -158,10 +158,14 @@ export async function stack({ t, config }) {
   const w = (FULL - 80 - gap * (perRow - 1)) / perRow;
   const h = 120;
   const top = 80;
+  const even = Math.ceil(tools.length / Math.ceil(tools.length / perRow));
   let body = "";
   tools.forEach((tool, i) => {
-    const x = 40 + (i % perRow) * (w + gap);
-    const y = top + Math.floor(i / perRow) * (h + gap);
+    // Tiles are spread evenly over the rows, and each row is centred.
+    const row = Math.floor(i / even);
+    const inRow = Math.min(even, tools.length - row * even);
+    const x = 40 + ((perRow - inRow) * (w + gap)) / 2 + (i % even) * (w + gap);
+    const y = top + row * (h + gap);
     body +=
       `<g class="a flip ${d(i * 0.12)}">` +
       `<rect x="${num(x)}" y="${y}" width="${num(w)}" height="${h}" rx="10" fill="${t.levels[0]}" stroke="${t.border}"/>` +

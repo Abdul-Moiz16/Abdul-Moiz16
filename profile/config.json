@@ -19,21 +19,15 @@
   ],
   "stack": [
     { "name": "Python", "icon": "python" },
-    { "name": "Java", "icon": "openjdk" },
-    { "name": "JavaScript", "icon": "javascript" },
-    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "Java", "icon": "java" },
     { "name": "Solidity", "icon": "solidity" },
-    { "name": "C#", "icon": "csharp" },
     { "name": "Bash", "icon": "gnubash" },
-    { "name": "Node.js", "icon": "nodedotjs" },
     { "name": "Jupyter", "icon": "jupyter" },
-    { "name": "Unity", "icon": "unity" },
     { "name": "Ethereum", "icon": "ethereum" },
     { "name": "Cloudflare", "icon": "cloudflareworkers" },
     { "name": "Actions", "icon": "githubactions" },
     { "name": "Git", "icon": "git" },
-    { "name": "Arch Linux", "icon": "archlinux" },
-    { "name": "HTML", "icon": "html5" }
+    { "name": "Arch Linux", "icon": "archlinux" }
   ],
   "projects": [
     {
