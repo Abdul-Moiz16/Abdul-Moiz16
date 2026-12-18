@@ -9,7 +9,6 @@
   "photo": {
     "file": "avatar.jpg",
     "crop": { "left": 158, "top": 5, "size": 180 },
-    "mask": { "cx": 0.5, "cy": 0.49, "rx": 0.33, "ry": 0.47 },
     "gamma": 0.6
   },
   "koi": {
