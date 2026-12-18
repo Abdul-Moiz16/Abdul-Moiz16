@@ -28,13 +28,13 @@ function sampleData() {
     calendar,
     history: calendar.map(({ date, count }) => ({ date, count })),
     languages: [
-      { name: "Python", size: 420000 },
-      { name: "TypeScript", size: 260000 },
-      { name: "Java", size: 180000 },
-      { name: "JavaScript", size: 90000 },
-      { name: "Solidity", size: 40000 },
-      { name: "Shell", size: 12000 },
-      { name: "CSS", size: 6000 },
+      { name: "Python", size: 420000, color: "#3572A5" },
+      { name: "TypeScript", size: 260000, color: "#3178c6" },
+      { name: "Java", size: 180000, color: "#b07219" },
+      { name: "JavaScript", size: 90000, color: "#f1e05a" },
+      { name: "Solidity", size: 40000, color: "#AA6746" },
+      { name: "Shell", size: 12000, color: "#89e051" },
+      { name: "CSS", size: 6000, color: "#663399" },
     ],
   };
 }
@@ -69,11 +69,17 @@ export function streaks(history) {
 export function languageSizes(data, { excludeRepos = [] } = {}) {
   if (!data.repoLanguages) return data.languages;
   const sizes = new Map();
+  const colors = new Map();
   for (const { repo, languages } of data.repoLanguages) {
     if (excludeRepos.includes(repo)) continue;
-    for (const { name, size } of languages) sizes.set(name, (sizes.get(name) ?? 0) + size);
+    for (const { name, size, color } of languages) {
+      sizes.set(name, (sizes.get(name) ?? 0) + size);
+      if (color) colors.set(name, color);
+    }
   }
-  return [...sizes].map(([name, size]) => ({ name, size })).sort((a, b) => b.size - a.size);
+  return [...sizes]
+    .map(([name, size]) => ({ name, size, color: colors.get(name) ?? null }))
+    .sort((a, b) => b.size - a.size);
 }
 
 /**

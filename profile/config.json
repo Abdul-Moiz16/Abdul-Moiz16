@@ -5,7 +5,7 @@
     "fullName": "Abdul Moiz Akbar",
     "role": "Backend | DevOps | Cloud | AI | ML",
     "location": "Maastricht, Netherlands",
-    "nameColor": { "light": "#9A0B10", "dark": "#B5121B" }
+    "nameColor": { "light": "#0B2A5E", "dark": "#2A5DB8" }
   },
   "koi": {
     "src": "koi/koi.gif",
@@ -76,18 +76,18 @@
   },
   "colors": {
     "light": {
-      "card": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "secondary": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "card": "#F4F7FC",
+      "border": "#D3DCEC",
+      "text": "#0B1530",
+      "secondary": "#56627E",
+      "squares": ["#E2E8F3", "#B4C6E7", "#6A8FD0", "#1F4E9E", "#0B2A5E"]
     },
     "dark": {
-      "card": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "secondary": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "card": "#0A1020",
+      "border": "#1C2742",
+      "text": "#E6ECF8",
+      "secondary": "#8E9BB8",
+      "squares": ["#121B30", "#173163", "#1F4A8F", "#2E6BD1", "#5B9BFF"]
     }
   }
 }

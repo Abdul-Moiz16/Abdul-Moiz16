@@ -191,9 +191,9 @@ export async function stack({ t, config }) {
 export async function languages({ t, config, data }) {
   const P = 12;
   const groups = languageSquares(languageSizes(data, config.languages), config.languages);
-  // Neighbouring languages alternate strong and soft shades so they stay apart.
-  const colors = [7, 4, 6, 3, 5, 2, 1].map((k) => t.shades[k]);
-  const fills = groups.flatMap((g, i) => Array(g.squares).fill(colors[Math.min(i, colors.length - 1)]));
+  // GitHub's own language colours; "Other" (and any language without one) is grey.
+  const colors = groups.map((g) => g.color ?? t.muted);
+  const fills = groups.flatMap((g, i) => Array(g.squares).fill(colors[i]));
   const size = 24;
   const pitch = 29;
   const x0 = 40;
@@ -207,7 +207,7 @@ export async function languages({ t, config, data }) {
   groups.forEach((g, i) => {
     const y = 104 + i * 38;
     body +=
-      `<g class="a rise ${d(0.4 + i * 0.15)}">${sq(360, y - 13, 16, colors[Math.min(i, colors.length - 1)], "", 3)}` +
+      `<g class="a rise ${d(0.4 + i * 0.15)}">${sq(360, y - 13, 16, colors[i], "", 3)}` +
       `<text x="388" y="${y}" font-size="15">${esc(g.name.slice(0, 13))}</text>` +
       `<text x="${HALF - 40}" y="${y}" font-size="15" text-anchor="end" class="m">${g.squares}%</text></g>`;
   });

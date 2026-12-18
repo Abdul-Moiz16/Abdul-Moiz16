@@ -38,7 +38,7 @@ query ($login: String!) {
         name
         stargazerCount
         languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
-          edges { size node { name } }
+          edges { size node { name color } }
         }
       }
     }
@@ -69,9 +69,11 @@ if (!user) throw new Error(`No GitHub user called ${config.username}`);
 
 const repos = user.repositories.nodes;
 const languageSizes = new Map();
+const languageColors = new Map(); // GitHub's official colour for each language
 for (const repo of repos) {
   for (const edge of repo.languages.edges) {
     languageSizes.set(edge.node.name, (languageSizes.get(edge.node.name) ?? 0) + edge.size);
+    if (edge.node.color) languageColors.set(edge.node.name, edge.node.color);
   }
 }
 
@@ -112,11 +114,13 @@ const result = {
   },
   calendar: calendarDays,
   history: [...history].sort(([a], [b]) => a.localeCompare(b)).map(([date, count]) => ({ date, count })),
-  languages: [...languageSizes].map(([name, size]) => ({ name, size })).sort((a, b) => b.size - a.size),
+  languages: [...languageSizes]
+    .map(([name, size]) => ({ name, size, color: languageColors.get(name) ?? null }))
+    .sort((a, b) => b.size - a.size),
   // Per repo too, so config can leave whole repos out of the languages card.
   repoLanguages: repos.map((repo) => ({
     repo: repo.name,
-    languages: repo.languages.edges.map((edge) => ({ name: edge.node.name, size: edge.size })),
+    languages: repo.languages.edges.map((edge) => ({ name: edge.node.name, size: edge.size, color: edge.node.color })),
   })),
 };
 
