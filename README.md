@@ -8,7 +8,8 @@
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by code size"></picture>
-<a href="https://github.com/yalongwastaken/git-koi"><img src="koi/koi.gif" width="49%" alt="My koi, redrawn every night from my GitHub activity"></a>
+<img src="profile/cards/spacer.svg" width="9%" alt="">
+<a href="https://github.com/yalongwastaken/git-koi"><img src="koi/koi.gif" width="31%" alt="My koi, redrawn every night from my GitHub activity"></a>
 </p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution streak"></picture>
