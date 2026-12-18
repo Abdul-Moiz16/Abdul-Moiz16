@@ -7,12 +7,8 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, Go, Java, Bash, Docker, Kubernetes, AWS, Cloudflare, Actions, Git, Arch Linux, Solidity, Ethereum, Jupyter"></picture>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by code size"></picture>
-</p>
-
-<p align="center">
-<a href="https://github.com/yalongwastaken/git-koi"><img src="koi/koi.gif" width="256" alt="My koi, redrawn every night from my GitHub activity"></a>
+<a href="https://github.com/yalongwastaken/git-koi"><img src="koi/koi.gif" width="49%" alt="My koi, redrawn every night from my GitHub activity"></a>
 </p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution streak"></picture>
